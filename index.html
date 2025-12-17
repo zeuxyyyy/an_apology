@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Quiet Apology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #faf8f5 0%, #f0e6f6 100%);
+            color: #4a4a4a;
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* Subtle animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(216, 191, 216, 0.6) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 20%;
+            animation-delay: 0s;
+            animation-duration: 20s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 70%;
+            animation-delay: 3s;
+            animation-duration: 18s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 10%;
+            animation-delay: 6s;
+            animation-duration: 25s;
+        }
+
+        .particle:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            top: 30%;
+            left: 80%;
+            animation-delay: 9s;
+            animation-duration: 22s;
+        }
+
+        .particle:nth-child(5) {
+            width: 90px;
+            height: 90px;
+            top: 50%;
+            left: 40%;
+            animation-delay: 12s;
+            animation-duration: 24s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(30px, -50px) scale(1.1);
+                opacity: 0.6;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            opacity: 0;
+            animation: fadeInUp 1s ease 2s forwards;
+        }
+
+        .scroll-indicator.hidden {
+            animation: fadeOutDown 0.5s ease forwards;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 2px solid #d8bfd8;
+            border-bottom: 2px solid #d8bfd8;
+            transform: rotate(45deg);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-text {
+            text-align: center;
+            font-size: 12px;
+            color: #9a8a9a;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) rotate(45deg);
+            }
+            40% {
+                transform: translateY(-10px) rotate(45deg);
+            }
+            60% {
+                transform: translateY(-5px) rotate(45deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes fadeOutDown {
+            from {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate(-50%, 20px);
+            }
+        }
+
+        /* Instruction tooltip */
+        .instruction {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(216, 191, 216, 0.3);
+            font-size: 13px;
+            color: #6a5a6a;
+            z-index: 1000;
+            opacity: 0;
+            animation: slideDown 0.8s ease 1s forwards;
+            border: 1px solid rgba(216, 191, 216, 0.3);
+            text-align: center;
+            max-width: 85%;
+        }
+
+        .instruction.fade-out {
+            animation: slideUp 0.5s ease forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -30px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+            to {
+                opacity: 0;
+                transform: translate(-50%, -30px);
+            }
+        }
+
+        /* Section Base */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 28px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Content Containers */
+        .content-center {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(216, 191, 216, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            animation: floatContent 6s ease-in-out infinite;
+        }
+
+        .content-box {
+            max-width: 380px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 35px 28px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(216, 191, 216, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            animation: floatContent 6s ease-in-out infinite;
+        }
+
+        @keyframes floatContent {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Decorative accent */
+        .content-center::before,
+        .content-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d8bfd8, transparent);
+            border-radius: 10px;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                opacity: 0.5;
+                width: 60px;
+            }
+            50% {
+                opacity: 1;
+                width: 80px;
+            }
+        }
+
+        /* Decorative corners */
+        .content-center::after {
+            content: '✦';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 16px;
+            color: #d8bfd8;
+            opacity: 0.6;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Typography */
+        .landing-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 45px;
+            color: #5a4a5a;
+            letter-spacing: 0.3px;
+            animation: textGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(216, 191, 216, 0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(216, 191, 216, 0.4);
+            }
+        }
+
+        .apology-text,
+        .why-text {
+            font-size: 18px;
+            font-weight: 300;
+            line-height: 2;
+            color: #4a4a4a;
+            text-align: left;
+            letter-spacing: 0.2px;
+        }
+
+        .final-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.8;
+            color: #5a4a5a;
+            letter-spacing: 0.3px;
+        }
+
+        /* Section headers */
+        .section-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            color: #9a8a9a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, #d8bfd8 0%, #c9a9d1 100%);
+            color: #fff;
+            border: none;
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 400;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 15px rgba(216, 191, 216, 0.4);
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(216, 191, 216, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(216, 191, 216, 0.6);
+            }
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 191, 216, 0.5);
+            animation: none;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Choice Buttons */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-top: 70px;
+        }
+
+        .btn-choice {
+            background: rgba(255, 255, 255, 0.9);
+            color: #6a5a6a;
+            border: 2px solid #e8d8e8;
+            padding: 18px 28px;
+            font-size: 16px;
+            font-weight: 400;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 15px rgba(216, 191, 216, 0.2);
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-choice::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, #f0e6f6, #e8d8e8);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+            z-index: -1;
+        }
+
+        .btn-choice:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-choice:hover {
+            color: #5a4a5a;
+            border-color: #d8bfd8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(216, 191, 216, 0.3);
+        }
+
+        .btn-choice:active {
+            transform: translateY(0);
+        }
+
+        /* Fade-in Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sparkle effect */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(45deg, #d8bfd8, #f0e6f6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle 2s infinite;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(216, 191, 216, 0.8);
+        }
+
+        /* Hearts animation */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: #d8bfd8;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatHeart 6s ease-in infinite;
+        }
+
+        /* Gentle glow on sections */
+        .section.active .content-center,
+        .section.active .content-box {
+            animation: gentleGlow 3s ease-in-out infinite, floatContent 6s ease-in-out infinite;
+        }
+
+        @keyframes gentleGlow {
+            0%, 100% {
+                box-shadow: 0 8px 32px rgba(216, 191, 216, 0.3);
+            }
+            50% {
+                box-shadow: 0 8px 40px rgba(216, 191, 216, 0.5);
+            }
+        }
+
+        /* Progress dots */
+        .progress-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            animation: fadeIn 1s ease 3s forwards;
+        }
+
+        .progress-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(216, 191, 216, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .progress-dot.active {
+            background: #d8bfd8;
+            transform: scale(1.5);
+            box-shadow: 0 0 10px rgba(216, 191, 216, 0.6);
+        }
+
+        .progress-dot:hover {
+            background: #c9a9d1;
+            transform: scale(1.3);
+        }
+
+        /* Confetti */
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #d8bfd8;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 200;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 360px) {
+            .landing-text {
+                font-size: 20px;
+            }
+            
+            .apology-text,
+            .why-text {
+                font-size: 17px;
+            }
+
+            .final-text {
+                font-size: 19px;
+            }
+            
+            .btn-primary,
+            .btn-choice {
+                font-size: 15px;
+                padding: 14px 28px;
+            }
+
+            .content-center,
+            .content-box {
+                padding: 30px 24px;
+            }
+
+            .instruction {
+                font-size: 12px;
+                padding: 10px 20px;
+            }
+
+            .progress-dots {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Instruction tooltip -->
+    <div class="instruction" id="instruction">
+        ✦ Scroll down gently to continue ✦
+    </div>
+
+    <!-- Progress indicator -->
+    <div class="progress-dots" id="progressDots">
+        <div class="progress-dot active" data-section="0"></div>
+        <div class="progress-dot" data-section="1"></div>
+        <div class="progress-dot" data-section="2"></div>
+        <div class="progress-dot" data-section="3"></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        <div class="scroll-text">Scroll</div>
+        <div class="scroll-arrow"></div>
+    </div>
+
+    <!-- Floating particles background -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Section 1: Landing -->
+    <section id="landing" class="section active">
+        <div class="content-center">
+            <p class="landing-text">
+                This page isn't to change anything…<br>
+                It's just to say sorry — honestly.
+            </p>
+            <button class="btn-primary" id="readBtn">Please read when you feel ready</button>
+        </div>
+    </section>
+
+    <!-- Section 2: The Apology -->
+    <section id="apology" class="section">
+        <div class="content-box fade-in">
+            <div class="section-header">My Apology</div>
+            <p class="apology-text">
+                I know I messed up.<br>
+                I won't justify it.<br>
+                I just want you to know that I'm genuinely sorry.<br>
+                Your feelings matter.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 3: Why This Exists -->
+    <section id="why" class="section">
+        <div class="content-box fade-in">
+            <div class="section-header">Why This Exists</div>
+            <p class="why-text">
+                I didn't want to disturb you with messages.<br>
+                So I made a quiet corner of the internet<br>
+                where this apology could exist — without pressure.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 4: Choice -->
+    <section id="choice" class="section">
+        <div class="content-box fade-in">
+            <div class="section-header">Your Choice</div>
+            <div class="button-group">
+                <button class="btn-choice" data-choice="okay">It's okay</button>
+                <button class="btn-choice" data-choice="space">I need space</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Message (Hidden Initially) -->
+    <section id="final" class="section hidden">
+        <div class="content-center">
+            <p class="final-text">
+                Thank you for reading.<br>
+                I respect whatever you feel.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Elements
+        const readBtn = document.getElementById('readBtn');
+        const choiceBtns = document.querySelectorAll('.btn-choice');
+        const sections = document.querySelectorAll('.section');
+        const instruction = document.getElementById('instruction');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        const progressDots = document.querySelectorAll('.progress-dot');
+
+        // Hide instruction after 5 seconds
+        setTimeout(() => {
+            instruction.classList.add('fade-out');
+        }, 5000);
+
+        // Create sparkles on button hover
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '✦';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.bottom = '0px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        // Create confetti
+        function createConfetti(x, y) {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = x + (Math.random() - 0.5) * 100 + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.background = `hsl(${Math.random() * 60 + 270}, 70%, 80%)`;
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear`;
+                confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                confetti.style.opacity = '1';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Add sparkle effect to buttons
+        document.querySelectorAll('.btn-primary, .btn-choice').forEach(btn => {
+            btn.addEventListener('mouseenter', (e) => {
+                const rect = btn.getBoundingClientRect();
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const x = rect.left + Math.random() * rect.width;
+                        const y = rect.top + Math.random() * rect.height;
+                        createSparkle(x, y);
+                    }, i * 150);
+                }
+            });
+        });
+
+        // Landing button - scroll to apology
+        readBtn.addEventListener('click', () => {
+            scrollIndicator.classList.add('hidden');
+            instruction.classList.add('fade-out');
+            
+            // Create confetti effect
+            const rect = readBtn.getBoundingClientRect();
+            createConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            
+            setTimeout(() => {
+                document.getElementById('apology').scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }, 300);
+        });
+
+        // Update progress dots on scroll
+        function updateProgressDots() {
+            const scrollPosition = window.scrollY;
+            const windowHeight = window.innerHeight;
+            
+            sections.forEach((section, index) => {
+                if (section.id === 'final') return;
+                
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                
+                if (scrollPosition >= sectionTop - windowHeight / 2 && 
+                    scrollPosition < sectionTop + sectionHeight - windowHeight / 2) {
+                    progressDots.forEach(dot => dot.classList.remove('active'));
+                    progressDots[index].classList.add('active');
+                }
+            });
+        }
+
+        // Progress dot click navigation
+        progressDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                const sectionArray = Array.from(sections).filter(s => s.id !== 'final');
+                sectionArray[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Create hearts when section becomes visible
+                    for (let i = 0; i < 3; i++) {
+                        setTimeout(() => createHeart(), i * 500);
+                    }
+                    
+                    // Fade in child elements with stagger
+                    const fadeIns = entry.target.querySelectorAll('.fade-in');
+                    fadeIns.forEach((el, index) => {
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, index * 200);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // Hide scroll indicator on scroll
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            updateProgressDots();
+            
+            if (window.scrollY > 100) {
+                scrollIndicator.classList.add('hidden');
+            }
+            
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                if (window.scrollY < 100) {
+                    scrollIndicator.classList.remove('hidden');
+                }
+            }, 150);
+        });
+
+        // Choice buttons - both lead to same final message
+        choiceBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const rect = btn.getBoundingClientRect();
+                
+                // Create massive confetti explosion
+                createConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                
+                // Create extra sparkles on choice
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        createSparkle(
+                            Math.random() * window.innerWidth,
+                            Math.random() * window.innerHeight
+                        );
+                    }, i * 80);
+                }
+
+                // Create floating hearts
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => createHeart(), i * 200);
+                }
+
+                // Hide progress dots
+                document.getElementById('progressDots').style.opacity = '0';
+
+                // Hide all previous sections with fade
+                sections.forEach(section => {
+                    if (section.id !== 'final') {
+                        section.style.transition = 'opacity 0.8s ease';
+                        section.style.opacity = '0';
+                        setTimeout(() => {
+                            section.style.display = 'none';
+                        }, 800);
+                    }
+                });
+
+                // Show final message after delay
+                setTimeout(() => {
+                    const finalSection = document.getElementById('final');
+                    finalSection.classList.remove('hidden');
+                    finalSection.classList.add('active');
+                    
+                    // More hearts on final screen
+                    for (let i = 0; i < 8; i++) {
+                        setTimeout(() => createHeart(), i * 300);
+                    }
+                    
+                    // Scroll to top smoothly
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }, 900);
+            });
+        });
+
+        // Initial landing section visible
+        document.getElementById('landing').classList.add('active');
+
+        // Add random sparkles periodically
+        setInterval(() => {
+            if (Math.random() > 0.6) {
+                createSparkle(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight
+                );
+            }
+        }, 2000);
+
+        // Add random hearts periodically
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                createHeart();
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
